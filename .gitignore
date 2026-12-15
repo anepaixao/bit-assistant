@@ -1,0 +1,21 @@
+# Credenciais e configuracoes locais
+bit_config.py
+secrets.py
+.env
+.env.*
+!.env.example
+bit_estado_*.json
+bit_tela_*.json
+bit_state.json
+
+# Python e ferramentas
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Backups e instaladores locais
+backups/
+*.zip
+instalar_bit_*.py
