@@ -4,4 +4,9 @@ Execute na raiz do repositório, com Python 3:
 
     python3 -m unittest discover -s tests -v
 
-Os testes iniciais cobrem estado, validação de parâmetros, persistência e recuperação de um JSON inválido. Eles simulam as funções de tempo do MicroPython no computador e não acessam a placa. Amplie a cobertura de iluminação, relógio e comunicação antes da v0.5. Consulte docs/VALIDATION.md para o roteiro físico.
+Os testes de host (CPython) utilizam *mocks/fakes* para funções de tempo e periféricos do MicroPython e **não acessam nem validam a placa física**:
+
+- `test_state.py`: estado compartilhado, validação de parâmetros, persistência alternada e recuperação de JSON inválido.
+- `test_resilience_and_safety.py` (BIT-007.1): degradação graciosa e recuperação do OLED, imposição do limite `MAX_PWM <= 40` em todos os efeitos, operação offline sem `bit_config.py` ou com configuração parcial e preservação das demais funções durante falhas.
+
+Amplie a cobertura de relógio (`bit_clock.py`) e servidor HTTP (`bit_web.py`) nas próximas etapas da v0.4.1 antes da v0.5. Consulte [docs/VALIDATION.md](../docs/VALIDATION.md) para o roteiro físico.

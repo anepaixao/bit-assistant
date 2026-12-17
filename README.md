@@ -5,7 +5,8 @@ Projeto pessoal de sistemas embarcados e IoT desenvolvido para a BitDogLab (Rasp
 ## Estado do projeto
 
 - **v0.3:** iluminação, sete efeitos, interface web, persistência e reconexão Wi-Fi validados na placa pela desenvolvedora.
-- **v0.4:** relógio, calendário e controles do OLED desenvolvidos; validação física ainda pendente.
+- **v0.4:** relógio, calendário e controles do OLED validados fisicamente na placa (17/12/2026).
+- **v0.4.1 (em andamento):** ciclo de estabilização antes da v0.5; etapa **BIT-007.1** (degradação graciosa do OLED, teto `MAX_PWM <= 40` em software e operação offline sem `bit_config.py`) validada fisicamente em 17/12/2026 com limitações registradas em [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Funcionalidades
 

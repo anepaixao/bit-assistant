@@ -28,14 +28,15 @@ class Sistema:
 
 def main():
     estado=Estado(); luz.iniciar(estado.dados)
-    tela=Display(); clock=Clock(); sistema=Sistema(estado,clock,tela)
-    botoes=[Pin(n,Pin.IN,Pin.PULL_UP) for n in (5,6,22)]
-    eixo=ADC(Pin(27)); direcao=0
-    bruto=[p.value() for p in botoes]; estavel=bruto[:]
-    agora=time.ticks_ms(); mudanca=[agora]*3
-    wifi=Wifi(); web=Web(); ip_anterior=None
-    proximo_servidor=agora; proximo_wifi=agora
+    tela=None; clock=None; wifi=None; web=None
     try:
+        tela=Display(); clock=Clock(); sistema=Sistema(estado,clock,tela)
+        botoes=[Pin(n,Pin.IN,Pin.PULL_UP) for n in (5,6,22)]
+        eixo=ADC(Pin(27)); direcao=0
+        bruto=[p.value() for p in botoes]; estavel=bruto[:]
+        agora=time.ticks_ms(); mudanca=[agora]*3
+        wifi=Wifi(); web=Web(); ip_anterior=None
+        proximo_servidor=agora; proximo_wifi=agora
         while True:
             agora=time.ticks_ms()
             luz.desenhar()
@@ -71,6 +72,9 @@ def main():
             web.atender(sistema)
             time.sleep_ms(40)
     finally:
-        clock.fechar(); luz.apagar(); web.fechar(); wifi.fechar()
+        if clock is not None: clock.fechar()
+        luz.apagar()
+        if web is not None: web.fechar()
+        if wifi is not None: wifi.fechar()
 
 if __name__=='__main__': main()

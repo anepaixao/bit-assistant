@@ -1,16 +1,36 @@
 from machine import Pin
 from neopixel import NeoPixel
-from bit_config import MAX_PWM
 import time, math, random
+
+LIMITE_PWM = 40
 PALETA = ((255,0,0), (0,70,255), (0,255,70), (155,53,255),
           (255,64,136), (255,160,25), (0,210,255), (255,255,255))
+
+def normalizar_pwm(valor):
+    if type(valor) is not int or valor <= 0:
+        return LIMITE_PWM
+    return min(LIMITE_PWM, valor)
+
+def carregar_max_pwm():
+    try:
+        import bit_config
+    except (ImportError, SyntaxError):
+        return LIMITE_PWM
+    return normalizar_pwm(getattr(bit_config, 'MAX_PWM', LIMITE_PWM))
+
+MAX_PWM = carregar_max_pwm()
 
 def rgb(cor):
     return tuple(int(cor[i:i+2], 16) for i in (0, 2, 4))
 
 def escala(cor, fator=1):
-    k = estado['brilho'] * MAX_PWM / (100 * 255) * max(0, min(1, fator))
-    return tuple(int(v*k) for v in cor)
+    teto = normalizar_pwm(MAX_PWM)
+    brilho = estado.get('brilho', 0)
+    if type(brilho) is not int:
+        brilho = 0
+    brilho = max(0, min(100, brilho))
+    k = brilho * teto / (100 * 255) * max(0, min(1, fator))
+    return tuple(max(0, min(teto, int(max(0, min(255, v)) * k))) for v in cor)
 
 def roda(pos):
     pos %= 256

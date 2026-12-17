@@ -9,15 +9,31 @@ A desenvolvedora confirmou 20 verificações: comunicação USB, MicroPython, ac
 - [x] Desligar roteador e manter animações e botões físicos.
 - [x] Religar roteador e recuperar conexão automaticamente.
 
-## v0.4 — validação física pendente
-- [ ] Inicialização e relógio no OLED.
-- [ ] Horário de Brasília correto via NTP e sincronização pelo celular.
-- [ ] Navegação de três telas pelo joystick.
-- [ ] Interface web e controles do OLED.
-- [ ] Três contrastes, modos de visibilidade e despertar temporário.
-- [ ] Continuidade do relógio durante perda do Wi-Fi.
-- [ ] Regressão de cores, brilho, animações e botões.
-- [ ] Preferências de tela preservadas após reinicialização.
-- [ ] Comportamento após perda de energia sem internet.
+## v0.4 + v0.4.1 / BIT-007.1 — validação física relatada pela desenvolvedora (17/12/2026)
+
+**Ambiente:** Ubuntu 24.04.5 LTS, Raspberry Pi Pico W / BitDogLab, MicroPython v1.25.0, `mpremote 1.29.0` (`.venv`), porta `/dev/ttyACM0`. Backup local prévio mantido fora do Git (`backups/v0.3_20261217_143330/`).
+
+### Testes físicos aprovados
+- [x] Inicialização limpa na placa.
+- [x] Relógio e calendário no OLED.
+- [x] Navegação pelo joystick.
+- [x] Interface web.
+- [x] Iluminação, cores, brilho e sete animações.
+- [x] Botões físicos.
+- [x] Configurações do OLED (páginas, visibilidade e contrastes).
+- [x] Persistência das preferências.
+- [x] Funcionamento offline.
+- [x] Reconexão Wi-Fi.
+- [x] **P1 (driver OLED ausente):** `ssd1306.py` renomeado temporariamente; o OLED permaneceu congelado na última tela de conexão enquanto as demais funcionalidades seguiram operando normalmente e a interface web indicou a indisponibilidade do OLED. Após restaurar `ssd1306.py` e reiniciar, o display voltou ao normal.
+- [x] **P7 (ausência de `bit_config.py`):** `bit_config.py` renomeado temporariamente; o OLED exibiu `OFFLINE` e todas as funções independentes da rede permaneceram operacionais. Após restaurar `bit_config.py` e reiniciar, o funcionamento normal foi recuperado.
+
+### Testes de host (CPython, simulado — não equivale à placa)
+- Validados 14 testes automatizados (`tests/test_state.py` e `tests/test_resilience_and_safety.py`), cobrindo persistência, ausência de `ssd1306.py`, falha de inicialização e falha transitória I2C com recuperação em 30 s, preservação de preferências, imposição de `MAX_PWM <= 40` em todos os efeitos e ausência/incompletude de `bit_config.py`.
+
+### Pendências e limitações conhecidas da validação física
+- [ ] Recuperação de falhas transitórias reais no barramento I2C (validada apenas por simulação; nenhuma falha elétrica foi provocada no hardware).
+- [ ] Validação física do comportamento com `MAX_PWM > 40` (limite `MAX_PWM <= 40` validado apenas nos testes automatizados).
+- [ ] Medição física de corrente USB com instrumento dedicado antes de qualquer revisão futura do teto de brilho.
+- [ ] Registro explícito de perda de energia sem internet (se ainda não coberto separadamente).
 
 Aguardar pelo menos 5 s após alterar preferências antes de desligar. Registrar versão, data, ambiente, comportamento esperado/observado e evidências. Não confundir teste de host com teste físico.
