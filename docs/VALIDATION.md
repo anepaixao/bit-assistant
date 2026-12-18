@@ -36,4 +36,26 @@ A desenvolvedora confirmou 20 verificações: comunicação USB, MicroPython, ac
 - [ ] Medição física de corrente USB com instrumento dedicado antes de qualquer revisão futura do teto de brilho.
 - [ ] Registro explícito de perda de energia sem internet (se ainda não coberto separadamente).
 
+## v0.4.1 / BIT-007.2 — validação física relatada pela desenvolvedora (18/12/2026)
+
+**Backup local prévio (fora do Git):** `backups/bit-007.1_20261218_005649/`.
+
+### Testes físicos aprovados
+- [x] Epoch POSIX de 1970 confirmado fisicamente no RP2040 / MicroPython v1.25.0.
+- [x] Limite temporal int32 de 2038 confirmado fisicamente (`2147483647` / rejeição segura acima do limite).
+- [x] Contador `ticks_ms()` com valor máximo de `1073741823` ($2^{30}-1$) confirmado fisicamente.
+- [x] Sincronização automática NTP funcional.
+- [x] Sincronização manual pelo celular funcional.
+- [x] Rejeição segura de timestamps inválidos (`2147483648`, `0` e `abc`) sem interromper a placa.
+- [x] Calendário e representação do domingo funcionando corretamente.
+- [x] Continuidade do relógio durante desconexão da rede.
+- [x] Reconexão Wi-Fi funcional.
+- [x] Preservação das funcionalidades anteriores (regressão aprovada).
+
+### Testes de host (CPython, simulado — não equivale à placa)
+- 22 testes automatizados aprovados (`tests/test_state.py`, `tests/test_resilience_and_safety.py`, `tests/test_clock.py`), incluindo validação de pacotes NTP, Era 1, exceções de socket/RTC e simulação de *wraparound* modular de 30 bits de `ticks_ms()` em cenários offline de 10 e 15 dias.
+
+### Limitações conhecidas da validação física
+- [ ] Desconexões prolongadas (> 6,21 dias) e múltiplos *wraparounds* reais de `ticks_ms()` permanecem validados apenas por simulação em host.
+
 Aguardar pelo menos 5 s após alterar preferências antes de desligar. Registrar versão, data, ambiente, comportamento esperado/observado e evidências. Não confundir teste de host com teste físico.
