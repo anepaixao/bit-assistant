@@ -58,4 +58,12 @@ A desenvolvedora confirmou 20 verificações: comunicação USB, MicroPython, ac
 ### Limitações conhecidas da validação física
 - [ ] Desconexões prolongadas (> 6,21 dias) e múltiplos *wraparounds* reais de `ticks_ms()` permanecem validados apenas por simulação em host.
 
+## v0.4.1 / BIT-007.3 — servidor HTTP não bloqueante (testes de host executados; validação física pendente)
+- **Host (CPython, simulado — não equivale à placa):** validados 34 testes automatizados (incluindo 12 novos em `tests/test_web.py`), cobrindo rotas `/`, `/state` e `/set`, cabeçalhos fragmentados, envio parcial com `EAGAIN`, cliente silencioso (*preconnect*, timeout 2 s), cliente lento (*slow-loris*, timeout total 5 s), travamento no envio, EOF/reset/`POLLHUP`, erro `431` (> 2048 B), `404`, `400`, falhas de socket, limite de 3 conexões, queda/reconexão Wi-Fi, continuidade do laço principal e *wraparound* de 30 bits de `ticks_ms()`.
+- [ ] Carregar `http://<IP>/` no celular durante animações (`Arco-íris` e `Respiração`) e verificar entrega integral do HTML sem engasgos perceptíveis na matriz RGB nem atraso nos botões físicos.
+- [ ] Testar múltiplos recarregamentos consecutivos e abas simultâneas no celular, conferindo estabilidade sem esgotamento de sockets ou `MemoryError`.
+- [ ] Testar cliente silencioso (`nc <IP> 80` sem enviar dados) e cliente lento/requisição grande (> 2048 B -> `431`), confirmando que animações, botões e outro navegador continuam responsivos e a conexão expira em ~2 s / ~5 s.
+- [ ] Medir em bancada o tempo máximo de `web.atender()` por iteração (`ticks_diff`, meta <= 10 ms) e `gc.mem_free()` antes/durante/após `GET /`.
+- [ ] Validar queda e retorno do roteador durante acesso web, confirmando liberação de sockets e recuperação automática do servidor.
+
 Aguardar pelo menos 5 s após alterar preferências antes de desligar. Registrar versão, data, ambiente, comportamento esperado/observado e evidências. Não confundir teste de host com teste físico.

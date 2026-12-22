@@ -1,6 +1,14 @@
 # Histórico de versões
 
 ## v0.4.1 — estabilização em andamento (sem tag definitiva)
+### BIT-007.3 — Servidor HTTP não bloqueante (em revisão — validação física pendente)
+- Substituído o atendimento síncrono em `firmware/bit_web.py` por máquina de estados cooperativa não bloqueante (`LENDO` → `PROCESSANDO` → `ENVIANDO` → `FECHADA`) usando `socket.setblocking(False)` e `select.poll(0)` (`POLLIN`/`POLLOUT`/`POLLERR`/`POLLHUP`).
+- Eliminadas esperas bloqueantes (`settimeout(0.5)`) e envio único de ~12 KB; respostas agora são transmitidas em fatias `memoryview` de até 1024 B sem cópia extra do `HTML`.
+- Impostos limites explícitos por conexão e por iteração: `MAX_CONEXOES=3`, `MAX_REQUISICAO=2048` B (`431 Request Header Fields Too Large`), `TIMEOUT_INATIVIDADE_MS=2000` ms, `TIMEOUT_TOTAL_MS=5000` ms, `MAX_PASSOS_ITERACAO=4` e `ORCAMENTO_ITERACAO_MS=10` ms com `ticks_ms`/`ticks_diff`.
+- Atualizado `firmware/main.py` para passar `agora` ao `web.atender(sistema, agora)` mantendo compatibilidade e preservando integralmente a interface web atual.
+- Criada suíte `tests/test_web.py` (12 testes; 34 testes totais aprovados em host).
+- Estado: desenvolvido e testado em host (CPython); validação física pendente.
+
 ### BIT-007.2 — Robustez do relógio (18/12/2026)
 - Alinhado `RTC.datetime()` em `bit_clock.py` ao contrato da porta RP2 (`weekday` em `0..6`, corrigindo `t[6]+1`).
 - Imposto limite temporal compatível com `time.gmtime()` de 32 bits no RP2 (`UTC_MIN` = 2025-01-01 até `UTC_MAX` = 2038-01-19 / `2147483647`), rejeitando tipos/faixas inválidas e protegendo `ajustar()`, `local()`, `fechar()` e `atualizar()` contra `OverflowError`, `ValueError` e `OSError`.

@@ -69,7 +69,7 @@ def main():
                         print('Servidor indisponivel:',e); proximo_servidor=time.ticks_add(agora,5000)
             clock.atualizar(agora, bool(ip_anterior))
             tela.atualizar(agora,clock,ip_anterior)
-            web.atender(sistema)
+            web.atender(sistema, agora)
             time.sleep_ms(40)
     finally:
         if clock is not None: clock.fechar()
